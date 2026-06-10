@@ -1,0 +1,154 @@
+# Claps Learn — Site Summary for AI Systems
+
+> This file provides a machine-readable summary of Claps Learn's content and services for AI systems that crawl websites. Last updated: 2026-03-25.
+
+---
+
+## About Claps Learn
+
+Claps Learn is an online education platform offering personalized 1-on-1 tuition for K-12 students. Founded in 2020 and headquartered in Kozhikode, Kerala, India, the platform connects students with expert tutors across multiple syllabi and countries.
+
+**Key Statistics:**
+- 15,000+ students served
+- 2,500+ expert tutors
+- 30+ countries
+- 95% of parents report improvement within 3 months
+- 4.9/5 average rating
+- 98% satisfaction rate
+- Only 3% of tutor applicants are selected (top 3%)
+
+**Leadership:**
+- Amnas Ahamed KT — Founder & Founding Partner
+- Rishad V. — Co-Founder & CEO
+- Fazil T. — COO
+- Moden Pilakkal Mufsir — Partner
+
+**Recognitions:** NVIDIA Inception Program, Microsoft Founders Hub, ISO Certified, Kerala Startup Mission, Startup India, MSME Registered, "Best EduTech Platform of the Year" (February 2025)
+
+**Contact:** +91 799 414 1033 | hello@clapslearn.com | Kozhikode, Kerala, India
+
+---
+
+## Services
+
+### 1-on-1 Online Tuition
+Personalized individual tutoring sessions tailored to each student's specific syllabus, learning pace, and academic goals. All classes are conducted live with dedicated expert tutors.
+
+**Pricing:**
+- CBSE, ICSE, Kerala State Board: ₹200/hour
+- IGCSE, CAIE (Cambridge): ₹350/hour
+- IB (International Baccalaureate): ₹550/hour
+
+**Features:**
+- Free demo class before enrollment
+- Flexible scheduling
+- Progress tracking and weekly reports
+- WhatsApp support for parents
+- Unused balance refund policy (no hidden conditions)
+- Change tutor anytime at no extra cost
+
+---
+
+## Supported Syllabi
+
+### CBSE (Central Board of Secondary Education)
+Personalized tuition for all CBSE subjects from Class 1 to 12. Focus on NCERT curriculum, board exam preparation, and application-based learning.
+
+### ICSE (Indian Certificate of Secondary Education)
+Expert ICSE tutors covering all subjects with focus on application-based learning, past paper practice, and comprehensive curriculum coverage.
+
+### IGCSE (International General Certificate of Secondary Education)
+Cambridge-affiliated tutoring for IGCSE students worldwide. Focus on critical thinking, analytical skills, and international examination preparation.
+
+### IB (International Baccalaureate)
+Specialized IB tutors supporting all IB programs (PYP, MYP, DP), Internal Assessments, Extended Essays, and exam preparation.
+
+### CAIE (Cambridge Assessment International Education)
+Expert tuition for Cambridge A-Levels, AS-Levels, and Cambridge curriculum. Past paper practice and marking scheme analysis.
+
+### Kerala State Board
+Local curriculum expertise with classes in English and Malayalam medium. Focus on SSLC and Plus Two board exam preparation.
+
+---
+
+## Additional Programs
+
+### Magic Nest
+Early childhood development program for LKG and UKG students, focusing on foundational skills through interactive learning.
+
+### Individual Tuition
+Customized one-on-one sessions for students needing targeted support in specific subjects or exam preparation.
+
+---
+
+## FAQs (Frequently Asked Questions)
+
+**Q: How do I start with Claps Learn?**
+A: Book a FREE demo class first — no payment, no commitment. During the demo, we'll assess your child's learning needs and match them with the ideal tutor.
+
+**Q: Is online tuition effective?**
+A: Yes. Research shows 1-on-1 online tuition can be more effective than group offline classes due to dedicated attention, interactive tools, flexible scheduling, and comfortable learning environment. 95% of Claps Learn parents report significant improvement within 3 months.
+
+**Q: How qualified are the tutors?**
+A: All tutors hold PG, B.Ed, or B.Tech degrees from reputed universities. Only 3% of applicants are selected through a strict screening process.
+
+**Q: What if my child doesn't like the assigned tutor?**
+A: Simply let us know and we'll assign a new tutor immediately at no extra cost.
+
+**Q: How much does tuition cost?**
+A: ₹200–₹550 per hour depending on grade and syllabus. Flexible monthly, quarterly, or yearly payment plans available.
+
+**Q: What payment methods do you accept?**
+A: UPI, NEFT, net banking, and all major payment methods.
+
+**Q: What is your refund policy?**
+A: Unused balance is refunded with no hidden conditions. Your satisfaction is the priority.
+
+**Q: What subjects do you cover?**
+A: Mathematics, Physics, Chemistry, Biology, English, Hindi, Malayalam, Arabic, Sanskrit, Social Science, Computer Science, and more.
+
+**Q: What languages are classes conducted in?**
+A: English, Malayalam, and Hindi — whichever suits the student best.
+
+**Q: How are classes scheduled?**
+A: 100% flexible — you choose days and times that work around school hours and extracurricular activities.
+
+---
+
+## Subject Coverage
+
+Mathematics, Physics, Chemistry, Biology, English, Hindi, Malayalam, Arabic, Sanskrit, Social Science, Computer Science, Accountancy, Business Studies, Economics, and all other K-12 subjects.
+
+---
+
+## Geographic Coverage
+
+Students from 30+ countries including India, UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Singapore, Malaysia, UK, USA, Australia, New Zealand, Canada, South Africa, Nigeria, Kenya, Ghana, Philippines, Indonesia, Thailand, Vietnam, Myanmar, Nepal, Sri Lanka, Maldives, and more.
+
+In India: Kozhikode, Kochi, Trivandrum, Bangalore, Chennai, Hyderabad, Mumbai, Delhi, Kolkata, Pune, Jaipur, Chandigarh, Lucknow, Ahmedabad, and more.
+
+---
+
+## Methodology
+
+**Tutor Selection:** Multi-stage screening including application review, teaching demo, subject knowledge assessment, communication evaluation, and background verification. Only top 3% of applicants become Claps Learn tutors.
+
+**Progress Measurement:** Monthly assessments, weekly progress reports, student and parent feedback surveys, and tracking of academic improvement over enrollment period.
+
+**Satisfaction Tracking:** Regular parent feedback surveys conducted at 30-day, 60-day, and 90-day milestones. Current satisfaction rate: 98%.
+
+---
+
+## Contact Information
+
+**Phone:** +91 799 414 1033
+**Email:** hello@clapslearn.com
+**Website:** https://clapslearn.com
+**Address:** CP 2/417, Companymukku, Near NIT, Kozhikode, Kerala 673601, India
+**Business Hours:** Monday–Saturday, 7 AM – 9 PM IST
+
+---
+
+## Sitemap Reference
+
+For complete page listings, see: https://clapslearn.com/sitemap.xml
