@@ -5,6 +5,8 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # StreamSphere is a client-side route; force index.html even if a physical /streamsphere/ folder exists
+  RewriteRule ^streamsphere/?$ /index.html [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
