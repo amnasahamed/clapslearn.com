@@ -1,0 +1,308 @@
+/* Our Core Values — match design reference */
+
+.about-values {
+  position: relative;
+  padding: 4.5rem 0 5.5rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.about-values-bg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-values-bg--waves {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  background-image:
+    radial-gradient(circle, rgba(203, 213, 225, 0.35) 1.5px, transparent 1.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C200,20 400,100 600,60 C800,20 1000,100 1200,60 L1200,120 L0,120 Z' fill='none' stroke='%23e2e8f0' stroke-width='1.5' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 18px 18px, 100% 100%;
+  background-position: 80% 70%, center bottom;
+  background-repeat: repeat, no-repeat;
+  opacity: 0.55;
+}
+
+.about-values-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+}
+
+.about-values-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-values-eyebrow-line {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.45));
+}
+
+.about-values-eyebrow-line:last-child {
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.45), transparent);
+}
+
+.about-values-eyebrow-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14b8a6;
+  transform: translateY(-50%);
+}
+
+.about-values-eyebrow-line:first-child::after {
+  right: 0;
+}
+
+.about-values-eyebrow-line:last-child::after {
+  left: 0;
+}
+
+.about-values-eyebrow-text {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #14b8a6;
+}
+
+.about-values-heading {
+  margin: 0 0 1rem;
+  font-family: inherit;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0a1128;
+}
+
+.about-values-subtitle {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.about-values-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.about-values-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  min-height: 320px;
+  padding: 2.25rem 1.5rem 3.25rem;
+  background: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.about-values-card-dots {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 64px;
+  height: 64px;
+  background-image: radial-gradient(circle, #cbd5e1 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.about-values-card-blob {
+  position: absolute;
+  top: -18%;
+  left: -22%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-values-card-blob--teal {
+  background: radial-gradient(circle, rgba(153, 246, 228, 0.55) 0%, rgba(153, 246, 228, 0.1) 68%, transparent 78%);
+}
+
+.about-values-card-blob--green {
+  background: radial-gradient(circle, rgba(187, 247, 208, 0.55) 0%, rgba(187, 247, 208, 0.1) 68%, transparent 78%);
+}
+
+.about-values-card-blob--orange {
+  background: radial-gradient(circle, rgba(254, 215, 170, 0.62) 0%, rgba(254, 215, 170, 0.12) 68%, transparent 78%);
+}
+
+.about-values-card-blob--blue {
+  background: radial-gradient(circle, rgba(191, 219, 254, 0.55) 0%, rgba(191, 219, 254, 0.1) 68%, transparent 78%);
+}
+
+.about-values-card-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.about-values-card-icon--teal {
+  background: rgba(26, 188, 156, 0.12);
+  color: #1abc9c;
+}
+
+.about-values-card-icon--green {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4caf50;
+}
+
+.about-values-card-icon--orange {
+  background: rgba(243, 156, 18, 0.12);
+  color: #f39c12;
+}
+
+.about-values-card-icon--blue {
+  background: rgba(52, 152, 219, 0.12);
+  color: #3498db;
+}
+
+.about-values-card-icon-svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.about-values-card-accent {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.about-values-card-accent--teal {
+  background: #1abc9c;
+}
+
+.about-values-card-accent--green {
+  background: #4caf50;
+}
+
+.about-values-card-accent--orange {
+  background: #f39c12;
+}
+
+.about-values-card-accent--blue {
+  background: #3498db;
+}
+
+.about-values-card-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.85rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0a1128;
+}
+
+.about-values-card-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.about-values-card-number {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 3.25rem;
+  height: 1.65rem;
+  padding-bottom: 0.2rem;
+  border-radius: 3.25rem 3.25rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  transform: translateX(-50%);
+}
+
+.about-values-card-number--teal {
+  background: #1abc9c;
+}
+
+.about-values-card-number--green {
+  background: #4caf50;
+}
+
+.about-values-card-number--orange {
+  background: #f39c12;
+}
+
+.about-values-card-number--blue {
+  background: #3498db;
+}
+
+@media (max-width: 1024px) {
+  .about-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-values {
+    padding: 3.5rem 0 4.5rem;
+  }
+
+  .about-values-eyebrow-line {
+    max-width: 56px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .about-values-card {
+    min-height: 0;
+    padding: 2rem 1.35rem 3rem;
+  }
+}
