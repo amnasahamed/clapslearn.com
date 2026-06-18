@@ -5,6 +5,15 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Canonical URL: https://clapslearn.com/
+  RewriteCond %{HTTP_HOST} ^www\.clapslearn\.com$ [NC]
+  RewriteRule ^ https://clapslearn.com%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://clapslearn.com%{REQUEST_URI} [L,R=301]
+
   # StreamSphere is a client-side route; force index.html even if a physical /streamsphere/ folder exists
   RewriteRule ^streamsphere/?$ /index.html [L]
   RewriteRule ^index\.html$ - [L]
@@ -16,9 +25,10 @@ DirectoryIndex index.html
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Frame-Options "DENY"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
 
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
