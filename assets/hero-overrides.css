@@ -1,5 +1,11 @@
 /* Hero polish to match production design reference */
 
+/* Homepage hero image */
+img[src="/images/misc/tuition-thumbnail.png"] {
+  max-height: min(540px, 72vh);
+  filter: drop-shadow(0 24px 48px rgba(15, 23, 42, 0.1));
+}
+
 /* Cleaner hero typography on large screens */
 @media (min-width: 1024px) {
   h1.font-heading {
