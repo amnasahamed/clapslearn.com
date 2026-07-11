@@ -1,10 +1,14 @@
 Options -MultiViews
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Blog posts use canonical URLs without trailing slashes
+  RewriteRule ^blog/([^/]+)/$ /blog/$1 [L,R=301]
 
   # Canonical URL: https://clapslearn.com/
   RewriteCond %{HTTP_HOST} ^www\.clapslearn\.com$ [NC]
@@ -14,8 +18,13 @@ DirectoryIndex index.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://clapslearn.com%{REQUEST_URI} [L,R=301]
 
-  # StreamSphere is a client-side route; force index.html even if a physical /streamsphere/ folder exists
-  RewriteRule ^streamsphere/?$ /index.html [L]
+  # Add trailing slash for non-file, non-blog paths
+  RewriteCond %{REQUEST_URI} !^/blog/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [L,R=301]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

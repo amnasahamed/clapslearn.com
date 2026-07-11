@@ -14,18 +14,18 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Claps Learn | Personalised 1-on-1 Online Tutoring for K-12</title>
-  <meta name="title" content="Claps Learn | Personalised 1-on-1 Online Tutoring for K-12" />
-  <meta name="description" content="Expert 1-on-1 online tutoring for K-12 students. CBSE, ICSE, IGCSE, IB and State Boards. 15,000+ students, 2,500+ tutors. Book your free demo today!" />
-  <meta name="keywords" content="1-on-1 online tutoring, personalised online tuition, CBSE tuition, ICSE tuition, IGCSE tuition, IB tuition, State board tuition, K-12 tutoring" />
+  <title>Best Online One-to-One Tuition Classes in Kerala | Claps Learn</title>
+  <meta name="title" content="Best Online One-to-One Tuition Classes in Kerala | Claps Learn" />
+  <meta name="description" content="Personalized online tuition for CBSE, ICSE, IGCSE, IB and Kerala State board students with expert teachers. 1-on-1 online tutoring. Book a free demo class today!" />
+  <meta name="keywords" content="online tuition kerala, best online tuition classes in kerala, one to one tuition kerala, cbse tuition kerala, kerala state tuition online, individual tuition kerala, online tutor kerala" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://clapslearn.com/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://clapslearn.com/" />
-  <meta property="og:title" content="Claps Learn | Personalised 1-on-1 Online Tutoring for K-12" />
-  <meta property="og:description" content="Expert 1-on-1 online tutoring for K-12 students. CBSE, ICSE, IGCSE, IB and State Boards. 15,000+ students, 2,500+ tutors. Book your free demo today!" />
+  <meta property="og:title" content="Best Online One-to-One Tuition Classes in Kerala | Claps Learn" />
+  <meta property="og:description" content="Personalized online tuition for CBSE, ICSE, IGCSE, IB and Kerala State board students with expert teachers. 1-on-1 online tutoring. Book a free demo class today!" />
   <meta property="og:image" content="https://clapslearn.com/images/logos/seo-og.png" />
   <meta property="og:site_name" content="Claps Learn" />
   <meta property="og:locale" content="en_IN" />
@@ -33,8 +33,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://clapslearn.com/" />
-  <meta name="twitter:title" content="Claps Learn | Personalised 1-on-1 Online Tutoring for K-12" />
-  <meta name="twitter:description" content="Expert 1-on-1 online tutoring for K-12 students. CBSE, ICSE, IGCSE, IB and State Boards. 15,000+ students, 2,500+ tutors. Book your free demo today!" />
+  <meta name="twitter:title" content="Best Online One-to-One Tuition Classes in Kerala | Claps Learn" />
+  <meta name="twitter:description" content="Personalized online tuition for CBSE, ICSE, IGCSE, IB and Kerala State board students with expert teachers. 1-on-1 online tutoring. Book a free demo class today!" />
   <meta name="twitter:image" content="https://clapslearn.com/images/logos/seo-og.png" />
   <meta name="twitter:site" content="@clapslearn" />
   <meta name="twitter:creator" content="@clapslearn" />
@@ -150,14 +150,7 @@
           "name": "Claps Learn",
           "url": "https://clapslearn.com/",
           "description": "Individual 1-on-1 online tuition for K-12 students, tailored to their syllabus.",
-          "areaServed": "Worldwide",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "5000",
-            "bestRating": "5",
-            "worstRating": "1"
-          }
+          "areaServed": "Worldwide"
         },
         {
           "@type": "Service",
@@ -207,8 +200,42 @@
       ]
     }
   </script>
-  <link rel="preload" as="image" href="/images/misc/tuition-thumbnail.png" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-C5pFNE-_.js?v=20"></script>
+  <script>
+(function(){
+  var priorityImages = ['/images/misc/tuition-thumbnail.webp', '/images/logos/claps-logo.png'];
+  function isPriorityImage(img) {
+    return priorityImages.some(function(src){ return img.currentSrc.indexOf(src) !== -1 || img.src.indexOf(src) !== -1; }) || !!img.closest('header');
+  }
+  function tuneImage(img) {
+    if (!img || img.dataset.mediaTuned === '1') return;
+    img.dataset.mediaTuned = '1';
+    img.decoding = img.decoding || 'async';
+    if (!img.hasAttribute('loading')) img.loading = isPriorityImage(img) ? 'eager' : 'lazy';
+    if (!img.hasAttribute('fetchpriority')) img.fetchPriority = isPriorityImage(img) ? 'high' : 'low';
+  }
+function tuneVideo(video) {
+if (!video || video.dataset.mediaTuned === '1') return;
+video.dataset.mediaTuned = '1';
+if (!video.hasAttribute('autoplay')) video.preload = 'none';
+}
+  function tune(root) {
+    (root.querySelectorAll ? root.querySelectorAll('img') : []).forEach(tuneImage);
+    (root.querySelectorAll ? root.querySelectorAll('video') : []).forEach(tuneVideo);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ tune(document); });
+  else tune(document);
+  new MutationObserver(function(items){
+    items.forEach(function(item){
+      item.addedNodes.forEach(function(node){
+        if (node.nodeType !== 1) return;
+        if (node.tagName === 'IMG') tuneImage(node);
+        else if (node.tagName === 'VIDEO') tuneVideo(node);
+        else tune(node);
+      });
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script><script type="module" crossorigin src="/assets/index-C5pFNE-_.js?v=20"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-D9_Z3f0C.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-ui-BwJuYoVU.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-charts-BuQJ124o.js">
@@ -233,9 +260,9 @@
   <!-- NOSCRIPT Fallback for AI crawlers that don't execute JavaScript -->
   <noscript>
     <div style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: system-ui, sans-serif; color: #1e293b;">
-      <h1 style="font-size: 2.5rem; font-weight: 800; color: #0f172a; margin-bottom: 16px;">Claps Learn | Expert 1-on-1 Online Tuition</h1>
+      <h1 style="font-size: 2.5rem; font-weight: 800; color: #0f172a; margin-bottom: 16px;">Best Online One-to-One Tuition Classes in Kerala</h1>
       <p style="font-size: 1.125rem; line-height: 1.7; color: #475569; margin-bottom: 16px;">
-        Personalized online tuition for CBSE, ICSE, IGCSE, IB, CAIE (Cambridge), and Kerala State Boards. Grades LKG to 12. &#8377;200&#x2013;&#8377;550/hour. 15,000+ students, 2,500+ tutors, 30+ countries.
+        Personalized Online Tuition for CBSE, ICSE, IGCSE, IB and Kerala State Students with Expert Teachers. Grades LKG to 12. &#8377;200&#x2013;&#8377;550/hour. 15,000+ students, 2,500+ tutors, 30+ countries.
       </p>
       <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 24px 0 12px;">FAQ</h2>
       <details style="margin-bottom: 12px; padding: 12px; background: #f8fafc; border-radius: 8px;">
@@ -261,6 +288,14 @@
       <p style="margin-top: 24px; color: #64748b; font-size: 0.875rem;">
         Contact: +91 799 414 1033 | Website: <a href="https://clapslearn.com" style="color: #0d9488;">https://clapslearn.com</a>
       </p>
+      <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 24px 0 12px;">Popular tuition pages</h2>
+      <ul style="line-height: 1.8; color: #475569; padding-left: 20px;">
+        <li><a href="/tuition/" style="color: #0d9488;">Browse all tuition pages</a></li>
+        <li><a href="/online-tuition-kerala/" style="color: #0d9488;">Online tuition in Kerala</a></li>
+        <li><a href="/cbse-online-tuition-india/" style="color: #0d9488;">CBSE online tuition in India</a></li>
+        <li><a href="/icse-online-tuition-india/" style="color: #0d9488;">ICSE online tuition in India</a></li>
+        <li><a href="/blog/" style="color: #0d9488;">Parent guides and exam tips</a></li>
+      </ul>
     </div>
   </noscript>
   <div id="root"></div>

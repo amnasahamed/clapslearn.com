@@ -8,6 +8,11 @@ STAGE="$DIST/stage"
 DATE="$(date +%Y%m%d)"
 ZIP="$DIST/clapslearn-deploy-${DATE}.zip"
 
+node "$ROOT/scripts/optimize-images.cjs"
+node "$ROOT/scripts/generate-pseo.cjs"
+node "$ROOT/scripts/generate-spa-shells.cjs"
+node "$ROOT/scripts/generate-blog-social.cjs"
+
 rm -rf "$STAGE" "$ZIP"
 mkdir -p "$STAGE"
 

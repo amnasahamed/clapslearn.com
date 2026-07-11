@@ -2,10 +2,12 @@
 """Local dev server with SPA fallback (matches production .htaccess behaviour)."""
 
 import http.server
+import argparse
 import os
 import socketserver
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+HOST = '127.0.0.1'
 PORT = 8000
 
 STATIC_EXTENSIONS = {
@@ -19,32 +21,47 @@ class SPARequestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
-    def do_GET(self):
+    def _apply_spa_fallback(self):
         path = self.path.split('?', 1)[0].split('#', 1)[0]
         local = path.lstrip('/')
         local_path = os.path.join(ROOT, local) if local else ROOT
 
         if local and os.path.isfile(local_path):
-            return super().do_GET()
+            return
 
         if path.rstrip('/') != '/streamsphere':
             if local and os.path.isdir(local_path):
                 index = os.path.join(local_path, 'index.html')
                 if os.path.isfile(index):
-                    return super().do_GET()
+                    return
 
         ext = os.path.splitext(path)[1].lower()
         if ext in STATIC_EXTENSIONS:
-            return super().do_GET()
+            return
 
         self.path = '/index.html'
 
+    def do_GET(self):
+        self._apply_spa_fallback()
         return super().do_GET()
+
+    def do_HEAD(self):
+        self._apply_spa_fallback()
+        return super().do_HEAD()
+
+
+class ThreadingTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
+    allow_reuse_address = True
 
 
 if __name__ == '__main__':
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:
-        print(f'Claps Learn dev server: http://localhost:{PORT}')
+    parser = argparse.ArgumentParser(description='Run the Claps Learn local dev server.')
+    parser.add_argument('--host', default=HOST)
+    parser.add_argument('--port', type=int, default=PORT)
+    args = parser.parse_args()
+
+    with ThreadingTCPServer((args.host, args.port), SPARequestHandler) as httpd:
+        print(f'Claps Learn dev server: http://{args.host}:{args.port}')
         print('SPA routes (/about-us, /blog, etc.) fall back to index.html')
         httpd.serve_forever()

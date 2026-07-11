@@ -159,12 +159,46 @@ function buildProfileSummary() {
   return `Based on ${count} interests you've selected, you show ${groupDesc[dominant[0]] || 'a diverse range of passions'}. At ${gradeLabel}, this profile suggests multiple viable paths — let's find the ones that fit you best.`;
 }
 
+const STEP_LABELS = {
+  welcome: 'Welcome',
+  grade: 'Your stage',
+  interests: 'Interests',
+  skills: 'Strengths',
+  personality: 'Personality',
+  results: 'Results',
+  careers: 'Careers',
+  guidance: 'Next steps',
+};
+
 function updateProgress() {
+  const isWelcome = state.step === 0;
+  const root = document.querySelector('.ss-root');
+  if (root) root.classList.toggle('ss-root--welcome', isWelcome);
+
   const pct = (state.step / (TOTAL_STEPS - 1)) * 100;
   const bar = $('#progress-bar');
   if (bar) bar.style.width = `${pct}%`;
   const label = $('#step-label');
-  if (label) label.textContent = `Step ${state.step + 1} of ${TOTAL_STEPS}`;
+  if (label) {
+    label.textContent = isWelcome
+      ? 'Free career guidance'
+      : `Step ${state.step + 1} of ${TOTAL_STEPS} · ${STEP_LABELS[STEPS[state.step]] || ''}`;
+  }
+
+  const live = $('#ss-live');
+  if (live && !isWelcome) {
+    live.textContent = `Now on step ${state.step + 1}: ${STEP_LABELS[STEPS[state.step]] || STEPS[state.step]}`;
+  }
+}
+
+function animateScoreBars() {
+  requestAnimationFrame(() => {
+    $$('.ss-score-fill').forEach((el) => {
+      const target = el.style.width;
+      el.style.width = '0%';
+      requestAnimationFrame(() => { el.style.width = target; });
+    });
+  });
 }
 
 function render() {
@@ -179,9 +213,20 @@ function render() {
   };
   app.innerHTML = renderers[STEPS[state.step]]?.() || '';
   bindEvents();
+  if (STEPS[state.step] === 'results') animateScoreBars();
 }
 
 function renderWelcome() {
+  const streamPreviews = Object.values(STREAMS).map((stream) => `
+    <div class="ss-stream-preview ss-stream-preview--${stream.id}">
+      ${streamIcon(stream.id, stream.name, 'ss-stream-preview-icon')}
+      <div>
+        <strong>${stream.name}</strong>
+        <span>${stream.tagline}</span>
+      </div>
+    </div>
+  `).join('');
+
   return `
     <div class="ss-step ss-welcome">
       <div class="ss-hero-grid">
@@ -191,30 +236,24 @@ function renderWelcome() {
             Free career guidance by Claps Learn
           </div>
           <h1 class="ss-title">Find your <span class="ss-highlight">perfect stream</span> &amp; career path</h1>
-          <p class="ss-subtitle">Not sure what to choose after 10th or 12th? StreamSphere helps you explore streams, degrees, and 50+ careers based on your interests — not pressure or comparison.</p>
+          <p class="ss-subtitle">Not sure what to choose after 10th or 12th? StreamSphere maps your interests, strengths, and personality to streams, degrees, and 50+ careers — without pressure or comparison.</p>
           <div class="ss-stats-bar">
             <div class="ss-stat"><strong>50+</strong><span>Career paths</span></div>
             <div class="ss-stat"><strong>8</strong><span>Guided steps</span></div>
             <div class="ss-stat"><strong>5</strong><span>Stream tracks</span></div>
             <div class="ss-stat"><strong>Free</strong><span>No signup</span></div>
           </div>
-          <div class="ss-card ss-welcome-card">
-            <p class="ss-welcome-msg">Let's explore the possibilities together.</p>
-            <p class="ss-welcome-desc">A personalised journey through interests, skills, and personality — designed for students and parents.</p>
-          </div>
-          <div class="ss-feature-grid">
-            <div class="ss-feature"><span class="ss-feature-icon">🎯</span><div><strong>50+ Careers</strong><p>Salary, exams &amp; day-in-the-life</p></div></div>
-            <div class="ss-feature"><span class="ss-feature-icon">🧠</span><div><strong>Deep Assessment</strong><p>Interests, skills &amp; personality</p></div></div>
-            <div class="ss-feature"><span class="ss-feature-icon">📚</span><div><strong>Stream Guide</strong><p>Subjects, myths &amp; entrance exams</p></div></div>
-          </div>
           <button class="ss-btn ss-btn-primary ss-btn-hero" data-action="next">
             Begin Your Journey
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="ss-hero-note">Takes about 8–12 minutes · Works on mobile</p>
+          <p class="ss-hero-note">Takes about 8–12 minutes · Works on mobile · Save &amp; share your results</p>
         </div>
         <div class="ss-hero-visual">
-          <img src="/images/streamsphere/streamsphere-hero.png" alt="Students exploring career paths with StreamSphere" class="ss-hero-image" width="520" height="390" loading="eager" />
+          <picture>
+            <source srcset="/images/streamsphere/streamsphere-hero.webp" type="image/webp" />
+            <img src="/images/streamsphere/streamsphere-hero.png" alt="Students exploring career paths with StreamSphere" class="ss-hero-image" width="520" height="390" loading="eager" fetchpriority="high" />
+          </picture>
           <div class="ss-hero-visual-card">
             <div class="ss-hero-streams">
               ${Object.entries(STREAM_ICONS).map(([id, src]) => `<img src="${src}" alt="" width="36" height="36" aria-hidden="true" />`).join('')}
@@ -222,6 +261,46 @@ function renderWelcome() {
             <p><strong>StreamSphere</strong><span>Interest-based exploration for K-12 students</span></p>
           </div>
         </div>
+      </div>
+
+      <div class="ss-how-it-works">
+        <h2 class="ss-section-heading ss-section-heading--center">How it works</h2>
+        <div class="ss-how-grid">
+          <div class="ss-how-card">
+            <span class="ss-how-num">1</span>
+            <strong>Tell us about you</strong>
+            <p>Pick your grade, interests, strengths, and answer a few personality questions.</p>
+          </div>
+          <div class="ss-how-card">
+            <span class="ss-how-num">2</span>
+            <strong>Get stream matches</strong>
+            <p>See which PCM, PCB, Commerce, Arts, or vocational paths fit your profile best.</p>
+          </div>
+          <div class="ss-how-card">
+            <span class="ss-how-num">3</span>
+            <strong>Explore careers</strong>
+            <p>Deep-dive into salaries, exams, day-in-the-life, and next steps for each career.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ss-stream-previews" aria-label="Streams you can explore">
+        <h2 class="ss-section-heading ss-section-heading--center">Five paths, endless possibilities</h2>
+        <div class="ss-stream-preview-grid">${streamPreviews}</div>
+      </div>
+
+      <div class="ss-feature-grid">
+        <div class="ss-feature"><span class="ss-feature-icon">🎯</span><div><strong>50+ Careers</strong><p>Salary, exams &amp; day-in-the-life</p></div></div>
+        <div class="ss-feature"><span class="ss-feature-icon">🧠</span><div><strong>Deep Assessment</strong><p>Interests, skills &amp; personality</p></div></div>
+        <div class="ss-feature"><span class="ss-feature-icon">📚</span><div><strong>Stream Guide</strong><p>Subjects, myths &amp; entrance exams</p></div></div>
+      </div>
+
+      <div class="ss-welcome-cta">
+        <p class="ss-welcome-msg">Every student deserves clarity — not confusion.</p>
+        <button class="ss-btn ss-btn-primary ss-btn-hero" data-action="next">
+          Start Free Assessment
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </div>
     </div>`;
 }
@@ -280,7 +359,7 @@ function renderInterests() {
       ${groupHtml}
       <div class="ss-nav">
         <button class="ss-btn ss-btn-ghost" data-action="back">← Back</button>
-        <button class="ss-btn ss-btn-primary" data-action="next" ${count < 1 ? 'disabled' : ''}>Continue (${count} selected) →</button>
+        <button class="ss-btn ss-btn-primary" data-action="next" ${count < 3 ? 'disabled' : ''}>Continue (${count} selected) →</button>
       </div>
     </div>`;
 }
@@ -360,11 +439,13 @@ function renderScoreChart(sorted, maxScore) {
 
 function renderResults() {
   if (!state.recommendations) state.recommendations = getRecommendations();
-  const { streams, strengths, profile, sorted, interestLabels } = state.recommendations;
+  const { streams, strengths, profile, sorted, interestLabels, primary } = state.recommendations;
   const maxScore = sorted[0]?.[1] || 1;
+  const topPct = Math.round(((sorted[0]?.[1] || 0) / maxScore) * 100);
 
-  const streamCards = streams.map((stream) => `
-    <div class="ss-result-stream ss-result-stream--${stream.id}">
+  const streamCards = streams.map((stream, idx) => `
+    <div class="ss-result-stream ss-result-stream--${stream.id}${idx === 0 ? ' ss-result-stream--primary' : ''}">
+      ${idx === 0 ? '<span class="ss-result-badge">Top match</span>' : ''}
       <div class="ss-result-stream-header">
         ${streamIcon(stream.id, stream.name, 'ss-result-stream-icon')}
         <div>
@@ -398,6 +479,15 @@ function renderResults() {
         <span class="ss-step-kicker">Your results</span>
         <h2 class="ss-step-title">Your personalised stream matches</h2>
         <p class="ss-step-desc">${profile}</p>
+      </div>
+
+      <div class="ss-primary-banner ss-primary-banner--${primary.id}">
+        ${streamIcon(primary.id, primary.name, 'ss-primary-banner-icon')}
+        <div>
+          <span class="ss-primary-banner-label">Best fit for you</span>
+          <h3>${primary.name}</h3>
+          <p>${primary.tagline} · ${topPct}% match</p>
+        </div>
       </div>
 
       <div class="ss-card ss-profile-card">
@@ -527,12 +617,22 @@ function renderGuidance() {
     ? 'Shortlist 5–10 colleges and their entrance exams. Note application deadlines on a calendar.'
     : 'Start exploring early — attend career fairs, watch day-in-the-life videos, and try free online courses.';
 
+  const rec = state.recommendations;
+  const topStream = rec?.primary?.name || 'your recommended stream';
+  const waText = encodeURIComponent(
+    `Hi Claps Learn! I completed StreamSphere and my top stream match is ${topStream}. I'd like guidance on next steps and tuition support.`
+  );
+
   return `
     <div class="ss-step ss-guidance">
       <div class="ss-guidance-hero">
-        <img src="/images/streamsphere/streamsphere-pattern.png" alt="" class="ss-guidance-bg" aria-hidden="true" />
+        <picture>
+          <source srcset="/images/streamsphere/streamsphere-pattern.webp" type="image/webp" />
+          <img src="/images/streamsphere/streamsphere-pattern.png" alt="" class="ss-guidance-bg" aria-hidden="true" />
+        </picture>
         <div class="ss-guidance-icon">✨</div>
         <h2 class="ss-step-title">Your journey ahead</h2>
+        <p class="ss-guidance-sub">You have a clearer picture now. Here's how to turn insight into action.</p>
       </div>
       <div class="ss-card ss-guidance-card">
         <blockquote>"No stream is superior to another.<br>The best career path is the one that matches your interests, skills, personality, and goals."</blockquote>
@@ -543,11 +643,19 @@ function renderGuidance() {
         <div class="ss-guidance-item"><span>📋</span><div><strong>Take action this week</strong><p>Pick one recommended career, watch 3 videos about it, and talk to one person working in that field.</p></div></div>
         <div class="ss-guidance-item"><span>🎯</span><div><strong>Make informed decisions</strong><p>Choose based on self-understanding, not pressure, comparison, or social media trends.</p></div></div>
       </div>
+      <div class="ss-card ss-cta-card">
+        <h3>Need expert help with subjects for ${topStream}?</h3>
+        <p>Claps Learn offers 1-on-1 online tuition for CBSE, ICSE, IGCSE, IB &amp; Kerala State — matched to your board and goals.</p>
+        <div class="ss-cta-actions">
+          <a href="https://wa.me/917994141033?text=${waText}" class="ss-btn ss-btn-primary" target="_blank" rel="noopener noreferrer">Talk to a Mentor on WhatsApp</a>
+          <a href="/" class="ss-btn ss-btn-ghost">Explore Claps Learn</a>
+        </div>
+      </div>
       <div class="ss-card ss-disclaimer">
         <p><strong>Note:</strong> StreamSphere recommendations are for guidance and exploration only. Final career decisions should be made after personal research, discussion with parents/mentors, and understanding your individual strengths and goals.</p>
       </div>
       <div class="ss-nav ss-nav-center">
-        <button class="ss-btn ss-btn-primary" data-action="restart">Start Over</button>
+        <button class="ss-btn ss-btn-ghost" data-action="restart">Start Over</button>
         <a href="/" class="ss-btn ss-btn-ghost">Back to Claps Learn</a>
       </div>
     </div>`;
@@ -687,23 +795,54 @@ function openCareerModal(careerId) {
   body.innerHTML = renderCareerModal(careerId);
   modal.classList.remove('hidden');
   modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
   body.querySelectorAll('[data-career]').forEach((btn) => {
     btn.addEventListener('click', () => openCareerModal(btn.dataset.career));
   });
+  const closeBtn = modal.querySelector('.ss-modal-close');
+  if (closeBtn) closeBtn.focus();
   bindModalClose();
+}
+
+function closeCareerModal() {
+  const modal = $('#career-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
 }
 
 function bindModalClose() {
   $$('[data-action="close-modal"]').forEach((el) => {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', closeCareerModal);
+  });
+}
+
+function bindGlobalKeys() {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
       const modal = $('#career-modal');
-      if (modal) { modal.classList.add('hidden'); modal.setAttribute('aria-hidden', 'true'); }
-    });
+      if (modal && !modal.classList.contains('hidden')) closeCareerModal();
+    }
   });
 }
 
 function initStreamSphere() {
-  if (document.getElementById('app')) render();
+  if (!document.getElementById('app')) return;
+  if (!document.getElementById('ss-live')) {
+    const live = document.createElement('div');
+    live.id = 'ss-live';
+    live.className = 'ss-sr-only';
+    live.setAttribute('aria-live', 'polite');
+    live.setAttribute('aria-atomic', 'true');
+    document.querySelector('.claps-main')?.prepend(live);
+  }
+  if (!window.__ssKeysBound) {
+    bindGlobalKeys();
+    window.__ssKeysBound = true;
+  }
+  render();
 }
 
 if (document.readyState === 'loading') {
